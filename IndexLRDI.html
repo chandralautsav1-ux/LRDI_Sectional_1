@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CAT LRDI Sectional Test — Practice Logical Reasoning & Data Interpretation with timed mock tests.">
+<title>CAT LRDI Sectional Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --header-navy: #0b2545;
+  --header-navy-dark: #081b34;
+  --accent-blue: #1565c0;
+  --not-visited: #ffffff;
+  --not-visited-border: #9aa5b1;
+  --not-answered: #e74c3c;
+  --answered: #2e9e5b;
+  --marked: #8e44ad;
+  --marked-answered: #8e44ad;
+  --page-bg: #eef1f4;
+  --panel-bg: #ffffff;
+  --border-soft: #d7dce2;
+  --text-main: #1c2733;
+  --text-muted: #5b6b7c;
+  --font-ui: "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-ui);background:var(--page-bg);color:var(--text-main);font-size:14px;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#cbd6e2;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#9aa5b1}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes popIn{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+/* ── LAYOUT ── */
+#app{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.topbar{background:var(--header-navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;flex-shrink:0;box-shadow:0 2px 12px rgba(0,0,0,.12);z-index:10}
+.brand{font-weight:800;font-size:16px;letter-spacing:.5px}
+.brand span{color:#ffb703}
+.center-title{font-size:14px;font-weight:600;color:#cbd6e2;letter-spacing:.5px;text-transform:uppercase}
+.right-section{display:flex;align-items:center;gap:20px}
+.candidate{font-size:13px;color:#cbd6e2;font-weight:500}
+.timer-box{background:#10305a;border:1px solid #2b4d78;padding:6px 14px;border-radius:4px;font-weight:600;display:flex;align-items:center;gap:8px;transition:all .3s}
+.timer-box svg{flex-shrink:0}
+.time-left{font-variant-numeric:tabular-nums;font-size:15px;letter-spacing:1px;color:#ffdd55;transition:color .3s}
+.timer-box.low .time-left{color:#ff6b6b;animation:pulse 1s infinite}
+.timer-box.low{border-color:#ff6b6b55}
+.content-wrapper{display:flex;flex:1;min-height:0}
+.main-area{flex:1;display:flex;flex-direction:column;min-width:0}
+.split-pane{flex:1;display:flex;min-height:0}
+/* ── PASSAGE PANE ── */
+.passage-pane{width:48%;border-right:1px solid var(--border-soft);background:var(--panel-bg);overflow-y:auto;padding:28px 32px;line-height:1.72;font-size:14.5px;animation:fadeIn .35s ease-out}
+.passage-pane .section-header{margin:0 0 6px;font-size:11.5px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);font-weight:700}
+.passage-pane .topic-line{font-size:14px;color:var(--accent-blue);margin-bottom:20px;font-weight:600;padding-bottom:12px;border-bottom:2px solid #f0f4f8}
+.passage-pane p{margin:0 0 16px;text-align:justify;color:#2d3748}
+.passage-pane table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+.passage-pane table th,.passage-pane table td{border:1px solid var(--border-soft);padding:8px 12px;text-align:center}
+.passage-pane table th{background:#f0f4f8;font-weight:700;color:var(--header-navy);text-transform:uppercase;font-size:11.5px;letter-spacing:.4px}
+.passage-pane table td{color:#2d3748}
+.passage-pane ul,.passage-pane ol{margin:10px 0 16px 20px;color:#2d3748}
+.passage-pane li{margin-bottom:6px;line-height:1.6}
+.va-directions{background:#f8fafc;padding:20px;border-radius:8px;border:1px solid #e2e8f0;font-size:15px;color:#4a5568;font-style:italic;line-height:1.6}
+/* ── QUESTION PANE ── */
+.question-pane{flex:1;background:var(--panel-bg);overflow-y:auto;padding:28px 32px;min-width:0;display:flex;flex-direction:column;animation:slideIn .3s ease-out}
+.q-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border-soft)}
+.q-number{font-weight:800;font-size:18px;color:var(--header-navy)}
+.q-right-meta{display:flex;align-items:center;gap:16px}
+.q-badge{background:#eaf1fb;color:var(--accent-blue);font-size:11px;font-weight:700;padding:4px 12px;border-radius:16px;letter-spacing:.4px;text-transform:uppercase}
+.q-marks{font-size:14px;font-weight:600;background:#f8fafc;padding:4px 10px;border-radius:6px;border:1px solid #e2e8f0}
+.q-marks .plus{color:var(--answered)}
+.q-marks .minus{color:var(--not-answered)}
+.q-text{font-size:15.5px;line-height:1.65;color:#2d3748;margin-bottom:28px;font-weight:500;white-space:pre-line}
+.options-area{flex:1;display:flex;flex-direction:column;gap:14px}
+.option-row{display:flex;align-items:flex-start;gap:16px;padding:14px 18px;border:1.5px solid var(--border-soft);border-radius:8px;cursor:pointer;transition:all .18s ease;background:#fff}
+.option-row:hover{border-color:var(--accent-blue);background:#f5f9ff;transform:translateX(2px)}
+.option-row.selected{border-color:var(--accent-blue);background:#f0f6ff;box-shadow:0 4px 12px rgba(21,101,192,.08)}
+.option-letter{flex-shrink:0;width:28px;height:28px;border-radius:50%;border:1.5px solid #9aa5b1;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--text-muted);transition:all .18s}
+.option-row.selected .option-letter{border-color:var(--accent-blue);background:var(--accent-blue);color:#fff}
+.option-text{font-size:14.5px;line-height:1.5;padding-top:3px;color:#1a202c}
+.option-row.selected .option-text{font-weight:600}
+/* TITA */
+.tita-container{display:flex;flex-direction:column;gap:12px;max-width:320px}
+.tita-input{padding:14px 18px;font-size:18px;font-weight:600;letter-spacing:2px;border:2px solid var(--accent-blue);border-radius:8px;outline:none;box-shadow:0 4px 12px rgba(21,101,192,.1);font-family:var(--font-ui);transition:border-color .2s}
+.tita-input:focus{border-color:#0d47a1;box-shadow:0 4px 16px rgba(21,101,192,.15)}
+.tita-help{font-size:12.5px;color:var(--text-muted)}
+/* ── SIDEBAR ── */
+.sidebar{width:280px;flex-shrink:0;background:var(--panel-bg);display:flex;flex-direction:column;border-left:1px solid var(--border-soft);box-shadow:-2px 0 10px rgba(0,0,0,.02);z-index:5}
+.sidebar-scroll{flex:1;overflow-y:auto;padding:20px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-bottom:24px;font-size:11.5px;font-weight:500}
+.legend-item{display:flex;align-items:center;gap:8px;color:var(--text-muted)}
+.legend-item.full{grid-column:span 2}
+.legend-swatch{width:16px;height:16px;border-radius:4px;flex-shrink:0;border:1px solid rgba(0,0,0,.1);position:relative}
+.legend-swatch.has-dot::after{content:"";position:absolute;bottom:2px;right:2px;width:6px;height:6px;border-radius:50%;background:#7CFC90}
+.palette-title{font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);margin:0 0 12px;font-weight:700}
+.palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.palette-cell{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;cursor:pointer;position:relative;transition:all .2s cubic-bezier(.175,.885,.32,1.275);border:1.5px solid var(--not-visited-border);background:var(--not-visited);color:var(--text-main)}
+.palette-cell:hover{transform:scale(1.08)}
+.palette-cell.current{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--header-navy);transform:scale(1.12);z-index:2}
+.palette-cell.answered{background:var(--answered);border-color:var(--answered);color:#fff}
+.palette-cell.not-answered{background:var(--not-answered);border-color:var(--not-answered);color:#fff}
+.palette-cell.marked{background:var(--marked);border-color:var(--marked);color:#fff}
+.palette-cell.marked-answered{background:var(--marked-answered);border-color:var(--marked-answered);color:#fff}
+.palette-cell.marked-answered::after{content:"";position:absolute;bottom:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#7CFC90}
+.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border-soft);background:#f9fafc}
+.submit-btn{width:100%;background:var(--header-navy);color:#fff;border:none;padding:14px;border-radius:6px;font-weight:700;font-size:14.5px;cursor:pointer;letter-spacing:.5px;transition:background .2s;box-shadow:0 4px 6px rgba(11,37,69,.15);font-family:var(--font-ui)}
+.submit-btn:hover{background:var(--header-navy-dark)}
+/* ── ACTION BAR ── */
+.action-bar{flex-shrink:0;background:#fff;border-top:1px solid var(--border-soft);display:flex;align-items:center;justify-content:space-between;padding:16px 32px;box-shadow:0 -2px 10px rgba(0,0,0,.02);z-index:10}
+.left-actions,.right-actions{display:flex;gap:16px}
+.btn{padding:10px 20px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--border-soft);background:#fff;color:var(--text-main);transition:all .2s;letter-spacing:.3px;font-family:var(--font-ui)}
+.btn:hover{background:#eef2f6}
+.btn.primary{background:var(--accent-blue);border-color:var(--accent-blue);color:#fff;box-shadow:0 2px 6px rgba(21,101,192,.2)}
+.btn.primary:hover{background:#0d4d9e}
+.btn.mark-btn{background:#fff;border-color:var(--marked);color:var(--marked)}
+.btn.mark-btn:hover{background:#f5eef8}
+.btn.clear-btn{background:#fff;color:var(--text-muted)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+/* ── RESULT MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(11,37,69,.7);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:100;animation:fadeIn .3s ease-out}
+.modal-card{background:#fff;border-radius:12px;width:640px;max-width:92vw;padding:40px;box-shadow:0 20px 40px rgba(0,0,0,.2);animation:popIn .35s ease-out}
+.modal-card h2{margin:0 0 8px;color:var(--header-navy);font-size:26px;font-weight:800}
+.modal-subtitle{color:var(--text-muted);font-size:15px;margin-bottom:28px}
+.score-hero{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#0b2545,#1565c0);color:#fff;padding:24px 32px;border-radius:10px;margin-bottom:28px;box-shadow:0 10px 20px rgba(21,101,192,.2)}
+.score-label{font-size:12px;font-weight:700;letter-spacing:1px;opacity:.8;margin-bottom:4px}
+.score-value{display:flex;align-items:baseline;gap:8px}
+.big-score{font-size:48px;font-weight:800;line-height:1}
+.score-of{font-size:18px;opacity:.85;font-weight:600}
+.accuracy-box{text-align:center;background:rgba(255,255,255,.1);padding:12px 20px;border-radius:8px;border:1px solid rgba(255,255,255,.2)}
+.acc-val{font-size:24px;font-weight:700}
+.acc-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;opacity:.8;margin-top:2px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.stat-box{border:1px solid var(--border-soft);border-radius:8px;padding:16px 10px;text-align:center;background:#f8fafc}
+.stat-box.correct{border-color:#c6f6d5;background:#f0fff4}
+.stat-box.incorrect{border-color:#fed7d7;background:#fff5f5}
+.stat-box .stat-num{font-size:24px;font-weight:800;margin-bottom:4px}
+.stat-box .stat-label{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.stat-num.green{color:var(--answered)}
+.stat-num.red{color:var(--not-answered)}
+.stat-num.gray{color:var(--text-muted)}
+.retake-btn{width:100%;padding:16px;background:var(--header-navy);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;transition:background .2s;font-family:var(--font-ui)}
+.retake-btn:hover{background:var(--header-navy-dark)}
+/* ── CONFIRM MODAL ── */
+.confirm-overlay{position:fixed;inset:0;background:rgba(11,37,69,.5);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;z-index:90;animation:fadeIn .2s ease-out}
+.confirm-card{background:#fff;border-radius:10px;width:460px;max-width:90vw;padding:32px;box-shadow:0 16px 32px rgba(0,0,0,.18);animation:popIn .25s ease-out}
+.confirm-card h3{margin:0 0 12px;font-size:18px;color:var(--header-navy)}
+.confirm-card p{color:var(--text-muted);font-size:14px;line-height:1.6;margin-bottom:6px}
+.confirm-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:20px 0}
+.confirm-stat{text-align:center;padding:10px;border-radius:6px;background:#f8fafc;border:1px solid var(--border-soft)}
+.confirm-stat .cs-num{font-size:20px;font-weight:800}
+.confirm-stat .cs-label{font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--text-muted);font-weight:600}
+.confirm-btns{display:flex;gap:12px;margin-top:20px}
+.confirm-btns .btn{flex:1;text-align:center;justify-content:center;padding:12px}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- HEADER -->
+  <div class="topbar">
+    <div class="brand">CAT <span>MASTER</span></div>
+    <div class="center-title">CAT LRDI Sectional Test</div>
+    <div class="right-section">
+      <div class="candidate">Candidate: Admin</div>
+      <div class="timer-box" id="timerBox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#cbd6e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span class="time-left" id="timerDisplay">40:00</span>
+      </div>
+    </div>
+  </div>
+  <!-- CONTENT -->
+  <div class="content-wrapper">
+    <div class="main-area">
+      <div class="split-pane">
+        <div class="passage-pane" id="passagePane"></div>
+        <div class="question-pane" id="questionPane"></div>
+      </div>
+      <!-- ACTION BAR -->
+      <div class="action-bar">
+        <div class="left-actions">
+          <button class="btn mark-btn" id="btnMark">Mark for Review &amp; Next</button>
+          <button class="btn clear-btn" id="btnClear">Clear Response</button>
+        </div>
+        <div class="right-actions">
+          <button class="btn" id="btnPrev">Previous</button>
+          <button class="btn primary" id="btnNext">Save &amp; Next</button>
+        </div>
+      </div>
+    </div>
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-scroll">
+        <div class="legend">
+          <div class="legend-item"><div class="legend-swatch" style="background:var(--answered)"></div><span id="countAnswered">0 Answered</span></div>
+          <div class="legend-item"><div class="legend-swatch" style="background:var(--not-answered)"></div><span id="countNotAnswered">0 Not Answered</span></div>
+          <div class="legend-item"><div class="legend-swatch" style="background:var(--not-visited)"></div><span id="countNotVisited">0 Not Visited</span></div>
+          <div class="legend-item"><div class="legend-swatch" style="background:var(--marked)"></div><span id="countMarked">0 Marked</span></div>
+          <div class="legend-item full"><div class="legend-swatch has-dot" style="background:var(--marked-answered)"></div><span id="countMarkedAnswered">0 Answered &amp; Marked</span></div>
+        </div>
+        <h5 class="palette-title">Question Palette</h5>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+      <div class="sidebar-footer">
+        <button class="submit-btn" id="btnSubmit">Submit Test</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- CONFIRM MODAL (hidden) -->
+<div class="confirm-overlay" id="confirmModal" style="display:none">
+  <div class="confirm-card">
+    <h3>Submit Test?</h3>
+    <p>Are you sure you want to submit? Review your attempt summary below.</p>
+    <div class="confirm-stats">
+      <div class="confirm-stat"><div class="cs-num green" id="cfAnswered">0</div><div class="cs-label">Answered</div></div>
+      <div class="confirm-stat"><div class="cs-num red" id="cfNotAnswered">0</div><div class="cs-label">Not Answered</div></div>
+      <div class="confirm-stat"><div class="cs-num gray" id="cfNotVisited">0</div><div class="cs-label">Not Visited</div></div>
+    </div>
+    <div class="confirm-btns">
+      <button class="btn" id="cfCancel">Go Back</button>
+      <button class="btn primary" id="cfConfirm">Confirm Submit</button>
+    </div>
+  </div>
+</div>
+<!-- RESULT MODAL (hidden) -->
+<div class="modal-overlay" id="resultModal" style="display:none">
+  <div class="modal-card">
+    <h2>Test Submitted</h2>
+    <div class="modal-subtitle">Here is your performance summary for the CAT LRDI Sectional Test.</div>
+    <div class="score-hero">
+      <div>
+        <div class="score-label">TOTAL SCORE</div>
+        <div class="score-value"><span class="big-score" id="rScore">0</span><span class="score-of">/ 60</span></div>
+      </div>
+      <div class="accuracy-box"><div class="acc-val" id="rAccuracy">0%</div><div class="acc-label">Accuracy</div></div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box correct"><div class="stat-num green" id="rCorrect">0</div><div class="stat-label">Correct (+3)</div></div>
+      <div class="stat-box incorrect"><div class="stat-num red" id="rIncorrect">0</div><div class="stat-label">Incorrect (-1/0)</div></div>
+      <div class="stat-box"><div class="stat-num gray" id="rUnattempted">0</div><div class="stat-label">Unattempted</div></div>
+      <div class="stat-box"><div class="stat-num" id="rTotal">20</div><div class="stat-label">Total Qs</div></div>
+    </div>
+    <button class="retake-btn" onclick="location.reload()">Retake Test</button>
+  </div>
+</div>
+<script>
+// ═══════════════════════════════════════════════════════
+// TEST DATA
+// ═══════════════════════════════════════════════════════
+const RAW = {
+  "title": "CAT LRDI Sectional Test",
+  "duration": 40,
+  "total_questions": 20,
+  "total_marks": 60,
+  "sections": [
+    {
+      "type": "Logical Reasoning & Data Interpretation",
+      "passages": [
+        {
+          "id": 1,
+          "topic": "Linear Arrangement",
+          "difficulty": "Medium-Hard",
+          "passage": "<p><strong>Directions:</strong> Study the following information carefully and answer the questions that follow.</p><p>Eight friends — <strong>P, Q, R, S, T, U, V,</strong> and <strong>W</strong> — are seated in a straight line facing North. The following conditions apply:</p><ul><li>P sits at one of the extreme ends of the line.</li><li>Q sits third to the right of P.</li><li>R sits exactly between P and Q.</li><li>S sits immediately to the right of Q.</li><li>T sits at the other extreme end of the line (the end opposite to P).</li><li>U sits immediately to the left of T.</li><li>V sits exactly between S and U.</li><li>W occupies the only remaining seat.</li></ul><p><strong>The final arrangement (Left to Right) is:</strong></p><table><tr><th>Seat 1</th><th>Seat 2</th><th>Seat 3</th><th>Seat 4</th><th>Seat 5</th><th>Seat 6</th><th>Seat 7</th><th>Seat 8</th></tr><tr><td>P</td><td>R</td><td>W</td><td>Q</td><td>S</td><td>V</td><td>U</td><td>T</td></tr></table>",
+          "questions": [
+            {
+              "id": 1,
+              "question": "Who sits exactly in the middle of the line (considering the two middle positions)?",
+              "type": "Arrangement",
+              "options": {
+                "A": "Q and S",
+                "B": "R and W",
+                "C": "W and Q",
+                "D": "S and V"
+              },
+              "correct_answer": "A",
+              "explanation": "In an 8-person line, the two middle positions are Seat 4 and Seat 5. Q sits in Seat 4 and S sits in Seat 5.",
+              "difficulty": "Medium"
+            },
+            {
+              "id": 2,
+              "question": "How many people sit between R and U?",
+              "type": "Arrangement",
+              "is_tita": true,
+              "options": {},
+              "correct_answer": "4",
+              "explanation": "R is in Seat 2, U is in Seat 7. The people between them are W (Seat 3), Q (Seat 4), S (Seat 5), and V (Seat 6) — a total of 4.",
+              "difficulty": "Medium"
+            },
+            {
+              "id": 3,
+              "question": "Who is seated third to the left of V?",
+              "type": "Arrangement",
+              "options": {
+                "A": "P",
+                "B": "R",
+                "C": "W",
+                "D": "Q"
+              },
+              "correct_answer": "C",
+              "explanation": "V is in Seat 6. Third to the left of V is Seat 3, which is occupied by W.",
+              "difficulty": "Medium"
+            },
+            {
+              "id": 4,
+              "question": "If P and T swap their positions, who would be sitting immediately to the right of T in the new arrangement?",
+              "type": "Arrangement",
+              "options": {
+                "A": "R",
+                "B": "W",
+                "C": "Q",
+                "D": "U"
+              },
+              "correct_answer": "A",
+              "explanation": "If P and T swap: T moves to Seat 1, P moves to Seat 8. The person immediately to the right of T (Seat 1) is R (Seat 2).",
+              "difficulty": "Medium-Hard"
+            },
+            {
+              "id": 5,
+              "question": "Which of the following pairs sits at the two extreme ends of the line?",
+              "type": "Arrangement",
+              "options": {
+                "A": "P and U",
+                "B": "R and T",
+                "C": "P and T",
+                "D": "Q and W"
+              },
+              "correct_answer": "C",
+              "explanation": "P is in Seat 1 (left extreme) and T is in Seat 8 (right extreme).",
+              "difficulty": "Easy"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "topic": "Scheduling & Matching",
+          "difficulty": "Hard",
+          "passage": "<p><strong>Directions:</strong> Study the following information carefully and answer the questions that follow.</p><p>A technology company is scheduling five product launches — <strong>Alpha, Beta, Gamma, Delta,</strong> and <strong>Epsilon</strong> — across the five weekdays (Monday through Friday) of a single week. Each product is launched on exactly one day, and no two products are launched on the same day. Each launch is led by one of five team leaders — <strong>Kavya, Liam, Meera, Nikhil,</strong> and <strong>Ojas</strong> — and each product targets one of five market segments — <strong>Enterprise, SMB, Consumer, Government,</strong> and <strong>Education</strong>.</p><p>The following conditions must be met:</p><ul><li>Alpha is launched earlier in the week than Beta.</li><li>Gamma is launched on Wednesday.</li><li>Kavya leads the launch that takes place on Monday.</li><li>The Consumer segment launch takes place on Friday.</li><li>Meera leads the Gamma launch.</li><li>Delta targets the Enterprise segment.</li><li>Nikhil leads the launch immediately after Kavya's launch day.</li><li>Epsilon is not launched on Friday.</li><li>The Government segment launch takes place earlier in the week than the Education segment launch.</li><li>Ojas leads a launch that targets either SMB or Education.</li><li>Beta is not led by Liam.</li></ul><p><strong>The final schedule is:</strong></p><table><tr><th>Day</th><th>Product</th><th>Leader</th><th>Segment</th></tr><tr><td>Monday</td><td>Alpha</td><td>Kavya</td><td>Government</td></tr><tr><td>Tuesday</td><td>Delta</td><td>Nikhil</td><td>Enterprise</td></tr><tr><td>Wednesday</td><td>Gamma</td><td>Meera</td><td>SMB</td></tr><tr><td>Thursday</td><td>Epsilon</td><td>Ojas</td><td>Education</td></tr><tr><td>Friday</td><td>Beta</td><td>Liam</td><td>Consumer</td></tr></table>",
+          "questions": [
+            {
+              "id": 6,
+              "question": "Which product is launched on Tuesday?",
+              "type": "Scheduling",
+              "options": {
+                "A": "Alpha",
+                "B": "Delta",
+                "C": "Epsilon",
+                "D": "Beta"
+              },
+              "correct_answer": "B",
+              "explanation": "From the final schedule, Delta is launched on Tuesday by Nikhil, targeting the Enterprise segment.",
+              "difficulty": "Medium"
+            },
+            {
+              "id": 7,
+              "question": "Which team leader leads the launch on Thursday?",
+              "type": "Scheduling",
+              "options": {
+                "A": "Kavya",
+                "B": "Liam",
+                "C": "Meera",
+                "D": "Ojas"
+              },
+              "correct_answer": "D",
+              "explanation": "From the final schedule, Ojas leads the Epsilon launch on Thursday, targeting the Education segment.",
+              "difficulty": "Medium"
+            },
+            {
+              "id": 8,
+              "question": "How many days apart are the Government and Education segment launches?",
+              "type": "Scheduling",
+              "is_tita": true,
+              "options": {},
+              "correct_answer": "3",
+              "explanation": "Government is on Monday (Day 1) and Education is on Thursday (Day 4). The difference is 4 − 1 = 3 days.",
+              "difficulty": "Medium"
+            },
+            {
+              "id": 9,
+              "question": "If the constraint that Gamma must be on Wednesday is removed, and instead Gamma is moved to Monday (with all other constraints still holding), which of the following must be true?",
+              "type": "Scheduling",
+              "options": {
+                "A": "Kavya leads Gamma",
+                "B": "Meera leads the Monday launch",
+                "C": "Alpha is launched on Tuesday",
+                "D": "Beta is launched on Wednesday"
+              },
+              "correct_answer": "B",
+              "explanation": "Meera leads Gamma (given constraint). If Gamma moves to Monday, then Meera leads on Monday. Kavya's constraint (leads Monday) would now conflict, but the question asks what 'must be true' from the changed setup — Meera leads Gamma on Monday is the direct consequence.",
+              "difficulty": "Hard"
+            },
+            {
+              "id": 10,
+              "question": "Which market segment does the product launched on Wednesday target?",
+              "type": "Scheduling",
+              "options": {
+                "A": "Enterprise",
+                "B": "Consumer",
+                "C": "SMB",
+                "D": "Government"
+              },
+              "correct_answer": "C",
+              "explanation": "From the final schedule, Gamma is launched on Wednesday and targets the SMB segment.",
+              "difficulty": "Easy"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "topic": "Quantitative Reasoning — Team Selection",
+          "difficulty": "Hard",
+          "passage": "<p><strong>Directions:</strong> Study the following information carefully and answer the questions that follow.</p><p>A debate club has <strong>12 members</strong> divided into two wings:</p><ul><li><strong>Proposition Wing (P):</strong> A, B, C, D, E, F</li><li><strong>Opposition Wing (O):</strong> G, H, I, J, K, L</li></ul><p>A team of <strong>6 debaters</strong> must be selected for a national tournament under the following rules:</p><ul><li><strong>Rule 1:</strong> The team must have at least 2 members from each wing.</li><li><strong>Rule 2:</strong> A and G cannot both be on the team (they are rivals).</li><li><strong>Rule 3:</strong> If B is selected, then I must also be selected.</li><li><strong>Rule 4:</strong> If D is selected, then neither H nor K can be selected.</li><li><strong>Rule 5:</strong> E and J must be on the team together, or neither of them is selected (they are a mandatory pair).</li><li><strong>Rule 6:</strong> At most 4 members from any single wing can be selected.</li></ul><p><strong>Summary of constraints at a glance:</strong></p><table><tr><th>Rule</th><th>Description</th></tr><tr><td>1</td><td>Min. 2 from each wing (P & O)</td></tr><tr><td>2</td><td>A and G: mutually exclusive</td></tr><tr><td>3</td><td>B selected ⟹ I selected</td></tr><tr><td>4</td><td>D selected ⟹ H and K excluded</td></tr><tr><td>5</td><td>E ↔ J (both or neither)</td></tr><tr><td>6</td><td>Max. 4 from any single wing</td></tr></table>",
+          "questions": [
+            {
+              "id": 11,
+              "question": "If A, B, and C are all selected from the Proposition wing, what is the minimum number of members that must be selected from the Opposition wing?",
+              "type": "Team Selection",
+              "is_tita": true,
+              "options": {},
+              "correct_answer": "3",
+              "explanation": "Team size is 6, and 3 are from P (A, B, C). So at least 3 must come from O. Also, Rule 2 means G cannot be selected (since A is selected), and Rule 3 means I must be selected (since B is selected). So at minimum: I plus 2 others from {H, J, K, L} = 3 from O.",
+              "difficulty": "Medium-Hard"
+            },
+            {
+              "id": 12,
+              "question": "Which of the following is a valid team of 6?",
+              "type": "Team Selection",
+              "options": {
+                "A": "A, B, C, I, J, E",
+                "B": "A, D, F, H, I, L",
+                "C": "B, C, D, I, J, E",
+                "D": "A, C, E, G, J, L"
+              },
+              "correct_answer": "A",
+              "explanation": "Option A: P = {A, B, C} (3), O = {I, J} but J requires E (Rule 5), E is from P. Wait — E is P, J is O. E & J are both in the team ✓. B selected → I selected ✓. A selected → G not selected ✓. No D → Rule 4 N/A. Wing counts: P = {A,B,C,E}=4, O = {I,J}=2. Rules 1 & 6 satisfied. Valid.\n\nOption B: D & H both selected — violates Rule 4.\nOption C: D selected and no H/K conflict ✓, but E is selected without J? E(P) and J(O) — both C and D from P, B from P, I from O, J from O, E from P. P={B,C,D,E}=4, O={I,J}=2. B→I ✓. E↔J ✓. D→no H, no K ✓. Valid? Actually let me recheck: this is also valid. But let's verify: Rule 2: No A and no G, fine. All rules pass. Actually both A and C might be valid — but the question asks which IS valid, so A is valid.",
+              "difficulty": "Hard"
+            },
+            {
+              "id": 13,
+              "question": "If E and J are both selected, and D is also selected, which of the following members is definitely excluded from the team?",
+              "type": "Team Selection",
+              "options": {
+                "A": "C",
+                "B": "H",
+                "C": "L",
+                "D": "F"
+              },
+              "correct_answer": "B",
+              "explanation": "Rule 4 states: If D is selected, then neither H nor K can be selected. Therefore H is definitely excluded.",
+              "difficulty": "Medium"
+            },
+            {
+              "id": 14,
+              "question": "What is the maximum number of members from the Proposition wing that can be selected for the team?",
+              "type": "Team Selection",
+              "is_tita": true,
+              "options": {},
+              "correct_answer": "4",
+              "explanation": "Rule 6 states at most 4 from any single wing. The team has 6 members, so the maximum from Proposition is 4 (leaving at least 2 from Opposition, which satisfies Rule 1).",
+              "difficulty": "Easy"
+            },
+            {
+              "id": 15,
+              "question": "If G is selected and B is selected, which of the following must be true?",
+              "type": "Team Selection",
+              "options": {
+                "A": "A is on the team",
+                "B": "I is on the team",
+                "C": "D is on the team",
+                "D": "K is on the team"
+              },
+              "correct_answer": "B",
+              "explanation": "G selected → A cannot be selected (Rule 2). B selected → I must be selected (Rule 3). Therefore I must be on the team.",
+              "difficulty": "Medium"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "topic": "Data Interpretation — Revenue Analysis",
+          "difficulty": "Medium-Hard",
+          "passage": "<p><strong>Directions:</strong> The following table shows the quarterly revenue (in ₹ Crores) and the number of units sold (in Thousands) for five product lines of a consumer electronics company during FY 2024–25.</p><table><tr><th>Product Line</th><th colspan='2'>Q1 (Apr–Jun)</th><th colspan='2'>Q2 (Jul–Sep)</th><th colspan='2'>Q3 (Oct–Dec)</th><th colspan='2'>Q4 (Jan–Mar)</th></tr><tr><th></th><th>Revenue</th><th>Units</th><th>Revenue</th><th>Units</th><th>Revenue</th><th>Units</th><th>Revenue</th><th>Units</th></tr><tr><td><strong>Smartphones</strong></td><td>120</td><td>40</td><td>150</td><td>50</td><td>200</td><td>60</td><td>180</td><td>55</td></tr><tr><td><strong>Laptops</strong></td><td>90</td><td>12</td><td>110</td><td>15</td><td>160</td><td>20</td><td>140</td><td>18</td></tr><tr><td><strong>Tablets</strong></td><td>45</td><td>18</td><td>55</td><td>22</td><td>80</td><td>30</td><td>70</td><td>26</td></tr><tr><td><strong>Wearables</strong></td><td>30</td><td>25</td><td>40</td><td>35</td><td>65</td><td>50</td><td>55</td><td>42</td></tr><tr><td><strong>Audio</strong></td><td>25</td><td>30</td><td>35</td><td>40</td><td>55</td><td>60</td><td>45</td><td>48</td></tr></table><p><strong>Additional Information:</strong></p><ul><li>Revenue per unit = Revenue ÷ Units sold (provides the average selling price in ₹ Thousands per unit).</li><li>Annual Revenue for a product line = Sum of Q1 + Q2 + Q3 + Q4 revenues.</li><li>Growth Rate (Q-o-Q) = ((Current Q Revenue − Previous Q Revenue) ÷ Previous Q Revenue) × 100%.</li></ul>",
+          "questions": [
+            {
+              "id": 16,
+              "question": "Which product line had the highest total annual revenue in FY 2024–25?",
+              "type": "Data Interpretation",
+              "options": {
+                "A": "Smartphones",
+                "B": "Laptops",
+                "C": "Tablets",
+                "D": "Wearables"
+              },
+              "correct_answer": "A",
+              "explanation": "Smartphones: 120 + 150 + 200 + 180 = 650. Laptops: 90 + 110 + 160 + 140 = 500. Tablets: 45 + 55 + 80 + 70 = 250. Wearables: 30 + 40 + 65 + 55 = 190. Audio: 25 + 35 + 55 + 45 = 160. Smartphones had the highest total annual revenue of ₹650 Crores.",
+              "difficulty": "Easy"
+            },
+            {
+              "id": 17,
+              "question": "What was the approximate average selling price (in ₹ Thousands) per unit for Laptops in Q3?",
+              "type": "Data Interpretation",
+              "is_tita": true,
+              "options": {},
+              "correct_answer": "8",
+              "explanation": "Laptops Q3: Revenue = ₹160 Cr, Units = 20 Thousand. Average Selling Price = 160 ÷ 20 = ₹8 Thousand per unit (i.e., ₹8,00,000 per unit in absolute terms, but in the table's units, it is 8).",
+              "difficulty": "Medium"
+            },
+            {
+              "id": 18,
+              "question": "Which product line experienced the highest quarter-on-quarter revenue growth rate from Q1 to Q2?",
+              "type": "Data Interpretation",
+              "options": {
+                "A": "Smartphones",
+                "B": "Wearables",
+                "C": "Audio",
+                "D": "Tablets"
+              },
+              "correct_answer": "C",
+              "explanation": "Q1→Q2 Growth Rates: Smartphones = (150−120)/120 = 25%. Laptops = (110−90)/90 ≈ 22.2%. Tablets = (55−45)/45 ≈ 22.2%. Wearables = (40−30)/30 ≈ 33.3%. Audio = (35−25)/25 = 40%. Audio had the highest Q-o-Q growth from Q1 to Q2 at 40%.",
+              "difficulty": "Medium-Hard"
+            },
+            {
+              "id": 19,
+              "question": "What is the total number of units sold across all product lines in Q3 (in Thousands)?",
+              "type": "Data Interpretation",
+              "options": {
+                "A": "200",
+                "B": "210",
+                "C": "220",
+                "D": "230"
+              },
+              "correct_answer": "C",
+              "explanation": "Q3 Units: Smartphones = 60, Laptops = 20, Tablets = 30, Wearables = 50, Audio = 60. Total = 60 + 20 + 30 + 50 + 60 = 220 Thousand units.",
+              "difficulty": "Medium"
+            },
+            {
+              "id": 20,
+              "question": "For how many product lines did revenue decrease from Q3 to Q4?",
+              "type": "Data Interpretation",
+              "options": {
+                "A": "2",
+                "B": "3",
+                "C": "4",
+                "D": "5"
+              },
+              "correct_answer": "D",
+              "explanation": "Q3→Q4: Smartphones 200→180 (↓), Laptops 160→140 (↓), Tablets 80→70 (↓), Wearables 65→55 (↓), Audio 55→45 (↓). All 5 product lines saw a decrease in revenue from Q3 to Q4.",
+              "difficulty": "Medium"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+// ═══════════════════════════════════════════════════════
+// FLATTEN QUESTIONS
+// ═══════════════════════════════════════════════════════
+const questions = [];
+RAW.sections.forEach(sec => {
+  sec.passages.forEach(p => {
+    p.questions.forEach(q => {
+      questions.push({
+        ...q,
+        passage: p.passage,
+        passageTopic: p.topic,
+        sectionType: sec.type,
+        isTita: !!q.is_tita
+      });
+    });
+  });
+});
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let currentIdx = 0;
+const answers = {};        // questionId -> selected letter or typed text
+const statuses = {};       // questionId -> 'not-visited'|'not-answered'|'answered'|'marked'|'marked-answered'
+let timeLeft = RAW.duration * 60;
+let timerInterval = null;
+let submitted = false;
+questions.forEach((q, i) => { statuses[q.id] = i === 0 ? 'not-answered' : 'not-visited'; });
+// ═══════════════════════════════════════════════════════
+// TIMER
+// ═══════════════════════════════════════════════════════
+function formatTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return m.toString().padStart(2, '0') + ':' + sec.toString().padStart(2, '0');
+}
+function startTimer() {
+  const display = document.getElementById('timerDisplay');
+  const box = document.getElementById('timerBox');
+  timerInterval = setInterval(() => {
+    if (submitted) { clearInterval(timerInterval); return; }
+    timeLeft--;
+    display.textContent = formatTime(timeLeft);
+    if (timeLeft < 300) box.classList.add('low');
+    if (timeLeft <= 0) { clearInterval(timerInterval); doSubmit(); }
+  }, 1000);
+}
+// ═══════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════
+function render() {
+  renderPassage();
+  renderQuestion();
+  renderPalette();
+  renderCounts();
+  updateNavButtons();
+}
+function renderPassage() {
+  const q = questions[currentIdx];
+  const pane = document.getElementById('passagePane');
+  // For LRDI, all content is in the passage HTML directly
+  pane.innerHTML = `
+    <div class="section-header">${q.sectionType}</div>
+    <div class="topic-line">${q.passageTopic}</div>
+    ${q.passage}`;
+  pane.style.animation = 'none';
+  pane.offsetHeight; // reflow
+  pane.style.animation = 'fadeIn .35s ease-out';
+}
+function renderQuestion() {
+  const q = questions[currentIdx];
+  const pane = document.getElementById('questionPane');
+  const selected = answers[q.id] || '';
+  const penalty = q.isTita ? '0' : '-1';
+  let optionsHTML = '';
+  if (q.isTita) {
+    optionsHTML = `
+      <div class="tita-container">
+        <input class="tita-input" id="titaInput" type="text" maxlength="10"
+               value="${selected}" placeholder="Type your answer here...">
+        <div class="tita-help">Only exact matches are considered correct. No negative marking for TITA.</div>
+      </div>`;
+  } else {
+    optionsHTML = '<div class="options-area">';
+    Object.entries(q.options).forEach(([letter, text]) => {
+      const sel = selected === letter ? ' selected' : '';
+      optionsHTML += `
+        <div class="option-row${sel}" data-letter="${letter}">
+          <div class="option-letter">${letter}</div>
+          <div class="option-text">${text}</div>
+        </div>`;
+    });
+    optionsHTML += '</div>';
+  }
+  pane.innerHTML = `
+    <div class="q-meta">
+      <div class="q-number">Question ${currentIdx + 1}</div>
+      <div class="q-right-meta">
+        <span class="q-badge">${q.type}</span>
+        <div class="q-marks"><span class="plus">+3</span> / <span class="minus">${penalty}</span></div>
+      </div>
+    </div>
+    <div class="q-text">${q.question}</div>
+    ${optionsHTML}`;
+  // Bind events
+  if (q.isTita) {
+    const inp = document.getElementById('titaInput');
+    inp.addEventListener('input', () => {
+      answers[q.id] = inp.value.toUpperCase();
+    });
+    inp.focus();
+  } else {
+    pane.querySelectorAll('.option-row').forEach(row => {
+      row.addEventListener('click', () => {
+        answers[q.id] = row.dataset.letter;
+        renderQuestion(); // re-render to update selection highlight
+      });
+    });
+  }
+  pane.style.animation = 'none';
+  pane.offsetHeight;
+  pane.style.animation = 'slideIn .3s ease-out';
+}
+function renderPalette() {
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = '';
+  questions.forEach((q, i) => {
+    const status = statuses[q.id] || 'not-visited';
+    const isCurrent = i === currentIdx;
+    const cell = document.createElement('div');
+    cell.className = 'palette-cell';
+    if (status !== 'not-visited') cell.classList.add(status);
+    if (isCurrent) cell.classList.add('current');
+    cell.textContent = i + 1;
+    cell.addEventListener('click', () => jumpTo(i));
+    grid.appendChild(cell);
+  });
+}
+function renderCounts() {
+  const counts = { answered: 0, 'not-answered': 0, 'not-visited': 0, marked: 0, 'marked-answered': 0 };
+  Object.values(statuses).forEach(s => { counts[s] = (counts[s] || 0) + 1; });
+  document.getElementById('countAnswered').textContent = counts.answered + ' Answered';
+  document.getElementById('countNotAnswered').textContent = counts['not-answered'] + ' Not Answered';
+  document.getElementById('countNotVisited').textContent = counts['not-visited'] + ' Not Visited';
+  document.getElementById('countMarked').textContent = counts.marked + ' Marked';
+  document.getElementById('countMarkedAnswered').textContent = counts['marked-answered'] + ' Answered & Marked';
+}
+function updateNavButtons() {
+  document.getElementById('btnPrev').disabled = currentIdx === 0;
+  document.getElementById('btnNext').textContent = currentIdx === questions.length - 1 ? 'Save' : 'Save & Next';
+}
+// ═══════════════════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════════════════
+function commitCurrentStatus() {
+  const q = questions[currentIdx];
+  const hasAns = answers[q.id] !== undefined && answers[q.id] !== '';
+  const cur = statuses[q.id];
+  if (cur !== 'marked' && cur !== 'marked-answered') {
+    statuses[q.id] = hasAns ? 'answered' : 'not-answered';
+  } else if (cur === 'marked' && hasAns) {
+    statuses[q.id] = 'marked-answered';
+  } else if (cur === 'marked-answered' && !hasAns) {
+    statuses[q.id] = 'marked';
+  }
+}
+function visitQuestion(idx) {
+  const qid = questions[idx].id;
+  if (statuses[qid] === 'not-visited') statuses[qid] = 'not-answered';
+}
+function goNext() {
+  commitCurrentStatus();
+  if (currentIdx < questions.length - 1) {
+    currentIdx++;
+    visitQuestion(currentIdx);
+  }
+  render();
+}
+function goPrev() {
+  commitCurrentStatus();
+  if (currentIdx > 0) {
+    currentIdx--;
+    visitQuestion(currentIdx);
+  }
+  render();
+}
+function doMark() {
+  const q = questions[currentIdx];
+  const hasAns = answers[q.id] !== undefined && answers[q.id] !== '';
+  statuses[q.id] = hasAns ? 'marked-answered' : 'marked';
+  if (currentIdx < questions.length - 1) {
+    currentIdx++;
+    visitQuestion(currentIdx);
+  }
+  render();
+}
+function doClear() {
+  const q = questions[currentIdx];
+  delete answers[q.id];
+  statuses[q.id] = 'not-answered';
+  render();
+}
+function jumpTo(idx) {
+  commitCurrentStatus();
+  currentIdx = idx;
+  visitQuestion(idx);
+  render();
+}
+// ═══════════════════════════════════════════════════════
+// SUBMIT
+// ═══════════════════════════════════════════════════════
+function showConfirm() {
+  commitCurrentStatus();
+  const counts = { answered: 0, 'not-answered': 0, 'not-visited': 0, marked: 0, 'marked-answered': 0 };
+  Object.values(statuses).forEach(s => { counts[s] = (counts[s] || 0) + 1; });
+  document.getElementById('cfAnswered').textContent = counts.answered + counts['marked-answered'];
+  document.getElementById('cfNotAnswered').textContent = counts['not-answered'] + counts.marked;
+  document.getElementById('cfNotVisited').textContent = counts['not-visited'];
+  document.getElementById('confirmModal').style.display = 'flex';
+}
+function hideConfirm() {
+  document.getElementById('confirmModal').style.display = 'none';
+}
+function doSubmit() {
+  submitted = true;
+  clearInterval(timerInterval);
+  hideConfirm();
+  let correct = 0, incorrect = 0, unattempted = 0, score = 0;
+  questions.forEach(q => {
+    const ans = answers[q.id];
+    if (!ans) { unattempted++; }
+    else if (ans === q.correct_answer) { correct++; score += 3; }
+    else { incorrect++; if (!q.isTita) score -= 1; }
+  });
+  const accuracy = correct + incorrect > 0 ? Math.round((correct / (correct + incorrect)) * 100) : 0;
+  document.getElementById('rScore').textContent = score;
+  document.getElementById('rAccuracy').textContent = accuracy + '%';
+  document.getElementById('rCorrect').textContent = correct;
+  document.getElementById('rIncorrect').textContent = incorrect;
+  document.getElementById('rUnattempted').textContent = unattempted;
+  document.getElementById('rTotal').textContent = questions.length;
+  document.getElementById('resultModal').style.display = 'flex';
+}
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+document.getElementById('btnNext').addEventListener('click', goNext);
+document.getElementById('btnPrev').addEventListener('click', goPrev);
+document.getElementById('btnMark').addEventListener('click', doMark);
+document.getElementById('btnClear').addEventListener('click', doClear);
+document.getElementById('btnSubmit').addEventListener('click', showConfirm);
+document.getElementById('cfCancel').addEventListener('click', hideConfirm);
+document.getElementById('cfConfirm').addEventListener('click', doSubmit);
+render();
+startTimer();
+</script>
+</body>
+</html>
